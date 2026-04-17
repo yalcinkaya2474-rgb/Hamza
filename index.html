@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doğum Günün Kutlu Olsun 🎉</title>
+
+<!-- Konfeti kütüphanesi -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(135deg, #000000, #0f0f1a);
+        color: white;
+    }
+
+    #login, #content {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    input {
+        padding: 10px;
+        font-size: 18px;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        text-align: center;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 10px 20px;
+        font-size: 18px;
+        border-radius: 10px;
+        border: none;
+        background: #009;
+        color: white;
+        cursor: pointer;
+    }
+
+    #content {
+        display: none;
+        padding: 20px;
+    }
+
+    .cake {
+        font-size: 80px;
+        margin-bottom: 20px;
+    }
+
+    video {
+        margin-top: 20px;
+        width: 80%;
+        max-width: 400px;
+        border-radius: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<div id="login">
+    <h2>🔒 Şifreyi Gir</h2>
+    <input type="password" id="password" placeholder=>
+    <button onclick="checkPassword()">Giriş Yap</button>
+    <p id="error" style="color: yellow;"></p>
+</div>
+
+<div id="content">
+    <div class="cake">🎂</div>
+    <h1>İYİ Kİ DOĞDUN ❤️</h1>
+
+    <p>
+        valla hamza ne ara 17 oldun be kardeşim zaman gerçekten su gibi akıp gidiyor daha dün gibiydik ne ara bu yaşlara geldik anlamadım ama senin gibi bi adamla bu yolları yürümek bu yaşları beraber devirmek cidden büyük keyif yeni yaşın sana sadece mutluluk huzur ve başarı getirsin o güzel kalbinden ne geçiyorsa hepsinin tek tek gerçekleştiğini görelim bu sene senin için her şeyin dönüm noktası olsun her zaman her derdinde her sıkıntında yanındayım biliyorsun dostluğumuz baki dert tasa senden uzak dursun hep böyle samimi hep böyle olduğun gibi kal çünkü sen bu halinle kralsın ve çevrendeki herkese neşe katıyorsun iyi ki doğmuşsun iyi ki hayatımızdasın aslan kardeşim benim seninle daha çok planımız var daha çok sabahlayacak gecemiz daha çok gülecek anımız var hayat karşına hep senin gibi delikanlı ve dürüst insanlar çıkarsın her şeyin en iyisini en güzelini hak ediyorsun nice mutlu senelere hep beraber girmek dileğiyle doğum günün kutlu olsun seviliyorsun her zaman başımın tacısın kardeşim benim iyi ki varsın valla senin gibi bi dost zor bulunur yeni yaşın tekrar mübarek olsun aslan parçası daha nice 17lere beraber gireriz inşallah her şey gönlünce olsun kral
+    </p>
+
+    <!-- BURAYA KENDİ VİDEONU KOY -->
+    <video controls>
+        <source src="video.mp4" type="video/mp4">
+        Tarayıcın videoyu desteklemiyor.
+    </video>
+</div>
+
+<script>
+function checkPassword() {
+    let input = document.getElementById("password").value;
+
+    if (input === "17.04.2009") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("content").style.display = "flex";
+
+        // konfeti patlat
+        for (let i = 0; i < 5; i++) {
+            setTimeout(() => {
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }, i * 300);
+        }
+
+    } else {
+        document.getElementById("error").innerText = "❌ Yanlış şifre!";
+    }
+}
+</script>
+
+</body>
+</html>
